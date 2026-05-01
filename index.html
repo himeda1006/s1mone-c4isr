@@ -2,97 +2,71 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>S1MONE · 工作计划 W14</title>
+<title>S1MONE · 工作计划 W16–17</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
   --gap:#003366; --swb:#C0392B; --mat:#1a1a1a; --ms:#B8860B;
+  --ott:#1B5E20; --prism:#4A148C;
   --bg:#FAFAFA; --white:#FFFFFF; --border:#E5E5E5;
   --text:#1a1a1a; --muted:#767676; --rule:#D0D0D0;
   --font:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
 }
 body{background:var(--bg);font-family:var(--font);color:var(--text);min-height:100vh;}
-
-/* ── HEADER ── */
-#header{
-  background:var(--white);border-bottom:2px solid var(--text);
-  padding:20px 40px 0;display:flex;align-items:flex-end;gap:40px;
-  position:sticky;top:0;z-index:100;
-}
+#header{background:var(--white);border-bottom:2px solid var(--text);padding:20px 40px 0;display:flex;align-items:flex-end;gap:40px;position:sticky;top:0;z-index:100;}
 .brand{font-size:10px;font-weight:600;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:4px;}
 .title-zh{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.1;}
 .title-en{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.04em;margin-top:2px;margin-bottom:0;}
 .tabs{display:flex;margin-left:auto;}
-.tab-btn{
-  background:transparent;border:none;cursor:pointer;
-  padding:10px 24px;font-size:12px;font-weight:500;
-  font-family:var(--font);letter-spacing:.04em;
-  color:var(--muted);border-bottom:2px solid transparent;transition:all .15s;
-}
+.tab-btn{background:transparent;border:none;cursor:pointer;padding:10px 24px;font-size:12px;font-weight:500;font-family:var(--font);letter-spacing:.04em;color:var(--muted);border-bottom:2px solid transparent;transition:all .15s;}
 .tab-btn.active{color:var(--text);border-bottom-color:var(--text);font-weight:700;}
-
-/* ── PANELS ── */
 .panel{display:none;padding:32px 40px;}
 .panel.active{display:block;}
-
-/* ── LEGEND ── */
-.legend-bar{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border);
-}
+.legend-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border);}
 .legend-pills{display:flex;gap:20px;align-items:center;flex-wrap:wrap;}
 .legend-pill{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--muted);}
 .pill-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-#deselect-btn{
-  font-size:11px;padding:5px 14px;border-radius:2px;
-  border:1px solid var(--rule);background:transparent;color:var(--muted);
-  cursor:pointer;transition:all .15s;font-family:var(--font);font-weight:500;
-}
+#deselect-btn{font-size:11px;padding:5px 14px;border-radius:2px;border:1px solid var(--rule);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;font-family:var(--font);font-weight:500;}
 #deselect-btn.active{background:var(--text);color:white;border-color:var(--text);}
-
-/* ── SVG ── */
 #graph-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--border);}
 #dep-svg{display:block;}
 .node-g{cursor:pointer;}
-
-/* ── SUMMARY ── */
 .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:24px;background:var(--border);border:1px solid var(--border);}
 .summary-card{background:var(--white);padding:20px 24px;}
 .s-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;}
 .s-item{font-size:12px;color:var(--text);margin-bottom:6px;line-height:1.6;padding-left:12px;border-left:2px solid var(--border);}
-
-/* ── SCHEDULE ── */
+.s-item.hot{border-left-color:var(--swb);color:var(--swb);font-weight:500;}
 .week-block{margin-bottom:40px;}
 .week-header{display:flex;align-items:baseline;gap:16px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--text);}
 .week-header.w2{border-bottom-color:var(--rule);}
 .week-label{font-size:14px;font-weight:700;}
 .week-dates{font-size:11px;color:var(--muted);}
 .hot-badge{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--swb);border:1px solid var(--swb);padding:2px 8px;border-radius:2px;}
+.info-badge{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--gap);border:1px solid var(--gap);padding:2px 8px;border-radius:2px;}
 .days-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
-
-/* ── DAY CARDS — 用回之前风格 ── */
 .day-card{background:var(--white);padding:14px 16px;border-top:3px solid transparent;}
-.day-card.red   {border-top-color:var(--swb);}
+.day-card.red{border-top-color:var(--swb);}
 .day-card.yellow{border-top-color:#C07000;}
-.day-card.green {border-top-color:#2E7D32;}
-.day-card.grey  {border-top-color:var(--rule);}
+.day-card.green{border-top-color:#2E7D32;}
+.day-card.grey{border-top-color:var(--rule);}
+.day-card.blue{border-top-color:var(--gap);}
 .day-title{font-size:12px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
 .day-date-sub{font-size:10px;font-weight:400;color:var(--muted);}
 .task-row{display:flex;align-items:flex-start;gap:7px;padding:5px 7px;border-radius:3px;margin-bottom:5px;border:1px solid transparent;}
 .task-row.blocker{background:#FEF2F2;border-color:#FECACA;}
+.task-row.info{background:#EEF4FB;border-color:#C3D9F0;}
 .task-row .arrow{font-size:9px;color:var(--rule);margin-top:2px;flex-shrink:0;}
 .task-text{font-size:11px;line-height:1.45;color:var(--text);}
 .task-row.blocker .task-text{color:var(--swb);font-weight:500;}
+.task-row.info .task-text{color:#003366;font-weight:500;}
 .tag-badge{display:inline-block;font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;margin-top:2px;}
-.tag-GAP   {background:#E8EEF5;color:var(--gap);}
-.tag-GAPSWB{background:#F5EEE8;color:#7a2010;}
-.tag-SWB   {background:#FEF0EE;color:var(--swb);}
+.tag-GAP{background:#E8EEF5;color:var(--gap);}
+.tag-SWB{background:#FEF0EE;color:var(--swb);}
 .tag-MATRIX{background:#F0F0F0;color:var(--mat);}
-.tag-PRISM {background:#F0EEF8;color:#3D2B8A;}
+.tag-PRISM{background:#F0EEF8;color:#4A148C;}
+.tag-OTTER{background:#E8F5E9;color:#1B5E20;}
 .day-note{font-size:10px;color:var(--muted);border-top:1px solid var(--border);padding-top:7px;margin-top:7px;line-height:1.5;font-style:italic;}
-
-/* ── BOTTOM STRIP ── */
 .bottom-strip{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:24px;background:var(--border);border:1px solid var(--border);}
 .strip-section{background:var(--white);padding:20px 24px;}
 .strip-title{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
@@ -100,15 +74,16 @@ body{background:var(--bg);font-family:var(--font);color:var(--text);min-height:1
 .ms-row{display:flex;gap:16px;margin-bottom:6px;align-items:baseline;}
 .ms-date{font-size:11px;font-weight:600;color:var(--ms);flex-shrink:0;width:96px;}
 .ms-label{font-size:12px;color:var(--text);}
+.ms-row.hot .ms-date{color:var(--swb);}
+.ms-row.hot .ms-label{color:var(--swb);font-weight:500;}
 </style>
 </head>
 <body>
-
 <div id="header">
   <div>
-    <div class="brand">S1MONE Consulting Group &nbsp;·&nbsp; 2026 第14周</div>
+    <div class="brand">S1MONE Consulting Group &nbsp;·&nbsp; 2026 第16–17周</div>
     <div class="title-zh">工作计划 · 任务依赖图</div>
-    <div class="title-en">Work Plan &amp; Task Dependency Map</div>
+    <div class="title-en">Work Plan &amp; Task Dependency Map — W16–17 (5月4日–17日)</div>
   </div>
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('dep',this)">依赖关系图</button>
@@ -116,213 +91,216 @@ body{background:var(--bg);font-family:var(--font);color:var(--text);min-height:1
   </div>
 </div>
 
-<!-- ═══ 依赖关系图 ═══ -->
 <div id="panel-dep" class="panel active">
   <div class="legend-bar">
     <div class="legend-pills">
       <div class="legend-pill"><div class="pill-dot" style="background:#003366"></div>GAP RICS</div>
       <div class="legend-pill"><div class="pill-dot" style="background:#C0392B"></div>SWB REKO</div>
       <div class="legend-pill"><div class="pill-dot" style="background:#1a1a1a"></div>MATRIX</div>
+      <div class="legend-pill"><div class="pill-dot" style="background:#1B5E20"></div>OTTER</div>
+      <div class="legend-pill"><div class="pill-dot" style="background:#4A148C"></div>PRISM</div>
       <div class="legend-pill"><div class="pill-dot" style="background:#B8860B"></div>里程碑</div>
-      <div class="legend-pill" style="margin-left:16px;">🔴 今天必须 &nbsp;🟡 本周核心 &nbsp;🟢 本周目标</div>
+      <div class="legend-pill" style="margin-left:16px;">🔴 硬截止 &nbsp;🟡 本周核心 &nbsp;🟢 目标达成</div>
     </div>
     <button id="deselect-btn" onclick="clearSelection()">点击任意节点查看关联</button>
   </div>
-  <div id="graph-wrap">
-    <svg id="dep-svg" width="1230" height="660"></svg>
-  </div>
+  <div id="graph-wrap"><svg id="dep-svg" width="1230" height="680"></svg></div>
   <div class="summary-grid">
     <div class="summary-card">
-      <div class="s-title">今日前置解锁项</div>
-      <div class="s-item">datetime数据入库 → 解锁所有仪表盘分析</div>
-      <div class="s-item">垂直一体化流程图 → 解锁GAP模块一 + SWB方法论</div>
-      <div class="s-item">SWB时间确认 → 解锁商品梳理 + 仪表盘</div>
+      <div class="s-title">五一窗口前置解锁</div>
+      <div class="s-item hot">GAP历史报告HTML化 → 客户门户发布基础</div>
+      <div class="s-item hot">CAP优化文档 → SPR27策略闭环</div>
+      <div class="s-item">SWB方法论文档 → 5/11汇报材料</div>
     </div>
     <div class="summary-card">
-      <div class="s-title">本周关键路径</div>
-      <div class="s-item">datetime → 仪表盘 → Wave回顾 → 4/16材料</div>
-      <div class="s-item">流程图 → SWB方法论 → SWB结项</div>
-      <div class="s-item">仪表盘 → 客户门户原型</div>
+      <div class="s-title">两周关键路径</div>
+      <div class="s-item">GAP HTML化 → 门户发布 → Wave 3回顾</div>
+      <div class="s-item">商品仪表盘 → 门户发布 → 客户确认</div>
+      <div class="s-item">SWB方法论 → 5/11汇报 → 项目结案</div>
     </div>
     <div class="summary-card">
       <div class="s-title">两周内里程碑</div>
-      <div class="s-item">4月15日 — 仪表盘正式版交付</div>
-      <div class="s-item">4月16日 — SPR26 Hindsight Review</div>
-      <div class="s-item">4月20日 — 夏季启动会</div>
-      <div class="s-item">4月30日 — SWB五一前结项</div>
+      <div class="s-item">5月6日 — GAP知识转化 + SWB方法论</div>
+      <div class="s-item">5月7日 — 双仪表盘发布</div>
+      <div class="s-item">5月10日 — SPR26 Wave 3回顾</div>
+      <div class="s-item">5月11–15日 — SWB成果汇报</div>
     </div>
   </div>
 </div>
 
-<!-- ═══ 两周日程 ═══ -->
 <div id="panel-plan" class="panel">
-
-  <!-- 本周 -->
   <div class="week-block">
     <div class="week-header">
-      <span class="week-label">本周 W1</span>
-      <span class="week-dates">3月30日（周一）— 4月4日（周六）</span>
-      <span class="hot-badge">高密度交付周</span>
+      <span class="week-label">W16 前半</span>
+      <span class="week-dates">5月4日（周日）— 5月6日（周二）</span>
+      <span class="hot-badge">五一假期收尾 · 硬截止集中</span>
     </div>
     <div class="days-grid">
-
       <div class="day-card red">
-        <div class="day-title">🔴 周一<span class="day-date-sub">&nbsp;3月30日</span></div>
-        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">datetime数据重新提取入库</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">垂直一体化商品企划流程图</div><span class="tag-badge tag-GAPSWB">GAP/SWB</span></div></div>
-        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">联系SWB确认商品梳理完成时间</div><span class="tag-badge tag-SWB">SWB</span></div></div>
-        <div class="day-note">⚑ 三件均为前置解锁项，任一延误产生连锁阻塞</div>
+        <div class="day-title">🔴 周日<span class="day-date-sub">&nbsp;5月4日 · 假期</span></div>
+        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">CAP优化梳理（5/5硬截止）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">GAP历史报告分类整理（开始）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="day-note">⚑ CAP文档需5/5前提交planning + merchandising</div>
       </div>
-
-      <div class="day-card yellow">
-        <div class="day-title">🟡 周二<span class="day-date-sub">&nbsp;3月31日</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">仪表盘数据调试 + 跑数验证</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">FSO datetime补充分析（初版）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB商品企划方法论框架起草</div><span class="tag-badge tag-SWB">SWB</span></div></div>
-        <div class="day-note">⚑ 仪表盘数据就绪是本周后续所有分析的基础</div>
+      <div class="day-card red">
+        <div class="day-title">🔴 周一<span class="day-date-sub">&nbsp;5月5日 · 假期最后一天</span></div>
+        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">CAP逻辑闭环文档 → 提交（今日截止）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">GAP历史报告 → HTML格式转化（批量）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">商品仪表盘方案研究（架构设计）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="day-note">⚑ 明天即上班，今日必须完成CAP提交</div>
       </div>
-
-      <div class="day-card yellow">
-        <div class="day-title">🟡 周三<span class="day-date-sub">&nbsp;4月1日</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">Wave 3+4 执行回顾分析启动</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">协同框架文档（起草）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">2.5代陈列建议文档</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+      <div class="day-card red">
+        <div class="day-title">🔴 周二<span class="day-date-sub">&nbsp;5月6日 · 上班第一天 · 硬截止</span></div>
+        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">GAP知识转化 + HTML化收尾（硬截止）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">SWB商品企划方法论文档完成（截止今日）</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">与零售团队约定五一后执行策略会议</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="day-note">⚑ 两件硬截止 · GAP门户5/7发布的前置条件</div>
       </div>
-
-      <div class="day-card yellow">
-        <div class="day-title">🟡 周四<span class="day-date-sub">&nbsp;4月2日</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SPR26全季回顾分析完成</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">协同框架文档（收尾）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB线上分析逻辑 + 仪表盘原型</div><span class="tag-badge tag-SWB">SWB</span></div></div>
-      </div>
-
-      <div class="day-card green">
-        <div class="day-title">🟢 周五<span class="day-date-sub">&nbsp;4月3日</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">客户门户网站原型（与SWB仪表盘合并开发）</div><span class="tag-badge tag-MATRIX">MATRIX</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB仪表盘原型收尾 + 发送客户</div><span class="tag-badge tag-SWB">SWB</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">GAP文件整理 + 知识转化（PRISM实测）</div><span class="tag-badge tag-PRISM">PRISM</span></div></div>
-      </div>
-
-      <div class="day-card grey">
-        <div class="day-title">📋 周六<span class="day-date-sub">&nbsp;4月4日 · 周回顾</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">所有项目任务状态周回顾</div><span class="tag-badge tag-MATRIX">MATRIX</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">Asana任务进度更新</div><span class="tag-badge tag-MATRIX">MATRIX</span></div></div>
-        <div class="day-note">⚑ 确认下周4/16复盘会所需材料全部就绪</div>
-      </div>
-
     </div>
   </div>
 
-  <!-- 下周 -->
   <div class="week-block">
-    <div class="week-header w2">
-      <span class="week-label" style="color:var(--muted)">下周 W2</span>
-      <span class="week-dates">4月7日（周一）— 4月11日（周六）</span>
+    <div class="week-header">
+      <span class="week-label">W16 后半</span>
+      <span class="week-dates">5月7日（周三）— 5月9日（周五）</span>
+      <span class="info-badge">客户门户上线周</span>
     </div>
     <div class="days-grid">
-
-      <div class="day-card yellow">
-        <div class="day-title">🟡 周一<span class="day-date-sub">&nbsp;4月7日</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">全季回顾 → 4/16汇报材料整理</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">协同框架 → 4/16议题说明文档</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB商品企划方法论文档完善</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+      <div class="day-card blue">
+        <div class="day-title">🟡 周三<span class="day-date-sub">&nbsp;5月7日 · 门户发布日</span></div>
+        <div class="task-row info"><span class="arrow">▸</span><div><div class="task-text">店铺运营仪表盘 + 商品仪表盘同步发布</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row info"><span class="arrow">▸</span><div><div class="task-text">客户门户历史项目HTML文件上线</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB客户门户同步上线（与GAP一并）</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">财务Claude Skill封装完成（截止今日）</div><span class="tag-badge tag-OTTER">OTTER</span></div></div>
+        <div class="day-note">⚑ 里程碑日 · 双仪表盘 + 门户历史文件一并发布</div>
       </div>
-
       <div class="day-card yellow">
-        <div class="day-title">🟡 周二<span class="day-date-sub">&nbsp;4月8日</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">4/16 Hindsight Review PPT制作</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">仪表盘正式版开发（4月15日截止）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="day-note">⚑ 两件均服务于4/16会议，并行推进</div>
+        <div class="day-title">🟡 周四<span class="day-date-sub">&nbsp;5月8日</span></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SPR26 Wave 3回顾分析启动（截止5/10）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB汇报材料起草（5/11汇报）</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">零售团队销售策略执行方式说明文档</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="day-note">⚑ Wave 3回顾需5/10前完成，留足时间</div>
       </div>
-
-      <div class="day-card yellow">
-        <div class="day-title">🟡 周三<span class="day-date-sub">&nbsp;4月9日</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">仪表盘正式版测试 + 完善</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB结项汇报材料起草</div><span class="tag-badge tag-SWB">SWB</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SPR27行事历到位 → 模块四初步规划</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-      </div>
-
-      <div class="day-card yellow">
-        <div class="day-title">🟡 周四<span class="day-date-sub">&nbsp;4月10日</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">4/16汇报材料终版确认</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB结项PPT + 成果汇报材料</div><span class="tag-badge tag-SWB">SWB</span></div></div>
-      </div>
-
       <div class="day-card green">
-        <div class="day-title">🟢 周五<span class="day-date-sub">&nbsp;4月11日</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">仪表盘正式版交付（提前完成）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">4/16演示彩排</div><span class="tag-badge tag-GAP">GAP</span></div></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">GAP知识转化收尾（PRISM）</div><span class="tag-badge tag-PRISM">PRISM</span></div></div>
+        <div class="day-title">🟢 周五<span class="day-date-sub">&nbsp;5月9日 · 内部日</span></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">PRISM GAP历史资料入库（推进）</div><span class="tag-badge tag-PRISM">PRISM</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">正式指纹库建立（工作/生活分离后启动）</div><span class="tag-badge tag-OTTER">OTTER</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">AI视频字幕方案测试进展确认</div><span class="tag-badge tag-OTTER">OTTER</span></div></div>
+        <div class="day-note">⚑ 内部系统推进日，不受GAP/SWB打断</div>
       </div>
+    </div>
+  </div>
 
+  <div class="week-block">
+    <div class="week-header w2">
+      <span class="week-label" style="color:var(--muted)">W17</span>
+      <span class="week-dates">5月11日（周一）— 5月17日（周六）</span>
+      <span class="info-badge">SWB汇报周</span>
+    </div>
+    <div class="days-grid">
+      <div class="day-card red">
+        <div class="day-title">🔴 周一<span class="day-date-sub">&nbsp;5月11日 · SWB汇报</span></div>
+        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">SWB成果汇报执行（现场/线上）</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="task-row blocker"><span class="arrow">▸</span><div><div class="task-text">SWB仪表盘演示 + 反馈收集</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB后续合作方向确认</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="day-note">⚑ 5/11那周汇报 · 结案启动节点</div>
+      </div>
+      <div class="day-card yellow">
+        <div class="day-title">🟡 周二<span class="day-date-sub">&nbsp;5月12日</span></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB汇报反馈处理 + 仪表盘修改</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">GAP零售团队执行策略会议准备</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">模块一交付物收口（日本工具书翻译确认）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="day-note">⚑ 模块一交付物截止5/15</div>
+      </div>
+      <div class="day-card yellow">
+        <div class="day-title">🟡 周三<span class="day-date-sub">&nbsp;5月13日</span></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">销售计划制定方法说明文档整理</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SPR26 Wave 3回顾报告完善</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">PRISM 迅销集团AR资料入库启动</div><span class="tag-badge tag-PRISM">PRISM</span></div></div>
+        <div class="day-note">⚑ PRISM迅销资料入库（待AI字幕方案确认后）</div>
+      </div>
+      <div class="day-card yellow">
+        <div class="day-title">🟡 周四<span class="day-date-sub">&nbsp;5月14日</span></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">GAP月度高层商品沟通会准备</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB仪表盘修改确认（截止5/15）</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">店铺执行案例库框架设计</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+      </div>
+      <div class="day-card green">
+        <div class="day-title">🟢 周五<span class="day-date-sub">&nbsp;5月15日 · 内部日</span></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">模块一交付物最终提交（截止今日）</div><span class="tag-badge tag-GAP">GAP</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB仪表盘最终确认（截止今日）</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">PRISM GAP入库进度回顾（截止今日）</div><span class="tag-badge tag-PRISM">PRISM</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">正式指纹库建立推进</div><span class="tag-badge tag-OTTER">OTTER</span></div></div>
+        <div class="day-note">⚑ 多件截止汇聚 · 优先级：模块一 → SWB确认 → PRISM</div>
+      </div>
       <div class="day-card grey">
-        <div class="day-title">📋 周六<span class="day-date-sub">&nbsp;4月12日 · 月度回顾</span></div>
-        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">周回顾 + 4月月度健康度回顾</div><span class="tag-badge tag-MATRIX">MATRIX</span></div></div>
-        <div class="day-note">⚑ 确认4/16和4/20全部准备就绪</div>
+        <div class="day-title">📋 周六<span class="day-date-sub">&nbsp;5月16日 · 双周回顾</span></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">W16–17全项目状态回顾</div><span class="tag-badge tag-MATRIX">MATRIX</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">Asana任务进度更新</div><span class="tag-badge tag-MATRIX">MATRIX</span></div></div>
+        <div class="task-row"><span class="arrow">▸</span><div><div class="task-text">SWB结案流程确认（尾款跟进）</div><span class="tag-badge tag-SWB">SWB</span></div></div>
+        <div class="day-note">⚑ 评估6月Q2汇报准备充分度</div>
       </div>
-
     </div>
   </div>
 
   <div class="bottom-strip">
     <div class="strip-section">
       <div class="strip-title" style="color:var(--swb)">风险提示</div>
-      <div class="strip-item">→ 今天3件前置任务任一未完成，本周计划全面推迟</div>
-      <div class="strip-item">→ SWB商品梳理完成时间取决于客户，不在控制范围内</div>
-      <div class="strip-item">→ 仪表盘数据若周二未就绪，Wave回顾推迟到周四</div>
-      <div class="strip-item">→ 门户原型 + SWB仪表盘建议合并同一开发会话节省时间</div>
+      <div class="strip-item">→ 五一窗口4件任务全压5/5–6，时间密度极高，严格按P0/P1顺序</div>
+      <div class="strip-item">→ 商品仪表盘5/7发布依赖5/5–6数据准备到位</div>
+      <div class="strip-item">→ PRISM迅销资料入库依赖AI字幕方案测试成功</div>
+      <div class="strip-item">→ SWB尾款（$8,550）需汇报后7天验收期，尽早锁定汇报时间</div>
+      <div class="strip-item">→ 模块四内容（SPR27策略/消费者分析）节点为空，6月Q2汇报前需填充</div>
     </div>
     <div class="strip-section">
       <div class="strip-title" style="color:var(--ms)">关键截止日</div>
-      <div class="ms-row"><span class="ms-date">4月4日（六）</span><span class="ms-label">Wave回顾 + 协同框架 + 陈列文档完成</span></div>
-      <div class="ms-row"><span class="ms-date">4月11日（六）</span><span class="ms-label">4/16汇报材料 + 仪表盘正式版就绪</span></div>
-      <div class="ms-row"><span class="ms-date">4月15日（四）</span><span class="ms-label">仪表盘正式版交付</span></div>
-      <div class="ms-row"><span class="ms-date">4月16日（四）</span><span class="ms-label">SPR26 Hindsight Review 复盘会</span></div>
-      <div class="ms-row"><span class="ms-date">4月20日（一）</span><span class="ms-label">夏季启动会</span></div>
-      <div class="ms-row"><span class="ms-date">4月28日（三）</span><span class="ms-label">SWB成果汇报 + 培训执行</span></div>
-      <div class="ms-row"><span class="ms-date">4月30日（四）</span><span class="ms-label">SWB项目收尾验收</span></div>
+      <div class="ms-row hot"><span class="ms-date">5月5日（一）</span><span class="ms-label">CAP优化文档提交客户</span></div>
+      <div class="ms-row hot"><span class="ms-date">5月6日（二）</span><span class="ms-label">GAP知识HTML化 + SWB方法论（硬截止）</span></div>
+      <div class="ms-row"><span class="ms-date">5月7日（三）</span><span class="ms-label">双仪表盘 + 门户历史文件全量发布</span></div>
+      <div class="ms-row"><span class="ms-date">5月7日（三）</span><span class="ms-label">财务Claude Skill封装完成</span></div>
+      <div class="ms-row"><span class="ms-date">5月10日（日）</span><span class="ms-label">SPR26 Wave 3回顾完成</span></div>
+      <div class="ms-row"><span class="ms-date">5月11日（一）</span><span class="ms-label">SWB成果汇报执行</span></div>
+      <div class="ms-row"><span class="ms-date">5月15日（五）</span><span class="ms-label">SWB仪表盘确认 + 模块一交付物 + PRISM GAP入库初版</span></div>
+      <div class="ms-row"><span class="ms-date">5月31日</span><span class="ms-label">SWB项目结案 · OTTER正式指纹库 · 反馈机制/案例库</span></div>
     </div>
   </div>
 </div>
 
 <script>
 const NW=150,NH=58;
-const COL={gap:'#003366',swb:'#C0392B',mat:'#1a1a1a',ms:'#B8860B'};
-
+const COL={gap:'#003366',swb:'#C0392B',mat:'#1a1a1a',ms:'#B8860B',ott:'#1B5E20',prism:'#4A148C'};
 const nodes=[
-  {id:'datetime',        label:['datetime','数据重新入库'],         x:50,  y:60,  col:COL.gap,tag:'GAP',    pri:'🔴 今天'},
-  {id:'flowchart',       label:['垂直一体化','商品企划流程图'],      x:50,  y:200, col:COL.gap,tag:'GAP/SWB',pri:'🔴 今天'},
-  {id:'swb_confirm',     label:['SWB商品梳理','时间节点确认'],       x:50,  y:400, col:COL.swb,tag:'SWB',   pri:'🔴 今天'},
-  {id:'dashboard_data',  label:['仪表盘数据','调试就绪'],            x:300, y:60,  col:COL.gap,tag:'GAP',   pri:'🟡 周二'},
-  {id:'fso_analysis',    label:['FSO分类','datetime补充分析'],       x:300, y:200, col:COL.gap,tag:'GAP',   pri:'🟡 周二–三'},
-  {id:'swb_methodology', label:['SWB商品企划','方法论文档'],         x:300, y:300, col:COL.swb,tag:'SWB',   pri:'本周/下周'},
-  {id:'swb_dashboard',   label:['SWB仪表盘原型','+线上分析逻辑'],    x:300, y:400, col:COL.swb,tag:'SWB',   pri:'🟢 周四–五'},
-  {id:'wave_review',     label:['Wave3+4执行回顾','+SPR26全季分析'], x:555, y:130, col:COL.gap,tag:'GAP',   pri:'🟡 周三–四'},
-  {id:'collab_framework',label:['协同框架','文档'],                  x:555, y:250, col:COL.gap,tag:'GAP',   pri:'🟡 周三–四'},
-  {id:'vmd_doc',         label:['2.5代陈列','建议文档'],             x:555, y:350, col:COL.gap,tag:'GAP',   pri:'🟡 周三–四'},
-  {id:'portal',          label:['客户门户','网站原型'],              x:555, y:500, col:COL.mat,tag:'MATRIX',pri:'🟢 周四–五'},
-  {id:'hindsight_prep',  label:['4/16复盘会','汇报材料'],            x:810, y:190, col:COL.gap,tag:'GAP',   pri:'下周'},
-  {id:'dashboard_final', label:['仪表盘正式版','(4/15截止)'],        x:810, y:295, col:COL.gap,tag:'GAP',   pri:'下周'},
-  {id:'swb_final',       label:['SWB结项','汇报材料'],               x:810, y:425, col:COL.swb,tag:'SWB',   pri:'下周'},
-  {id:'ms_apr16',        label:['🏁 4/16','Hindsight Review'],       x:1060,y:242, col:COL.ms, tag:'里程碑',pri:''},
-  {id:'ms_apr30',        label:['🏁 SWB五一前','结项'],              x:1060,y:425, col:COL.ms, tag:'里程碑',pri:''},
+  {id:'cap_doc',        label:['CAP优化文档','策略闭环提交'],        x:50,  y:50,  col:COL.gap,  tag:'GAP',   pri:'🔴 5/5'},
+  {id:'gap_html',       label:['GAP历史报告','HTML化转化'],          x:50,  y:175, col:COL.gap,  tag:'GAP',   pri:'🔴 5/6'},
+  {id:'swb_method',     label:['SWB商品企划','方法论文档'],          x:50,  y:300, col:COL.swb,  tag:'SWB',   pri:'🔴 5/6'},
+  {id:'dashboard_merch',label:['商品仪表盘','架构与开发'],           x:50,  y:430, col:COL.gap,  tag:'GAP',   pri:'🟡 5/5–6'},
+  {id:'portal_launch',  label:['客户门户','双仪表盘发布'],           x:300, y:113, col:COL.gap,  tag:'GAP',   pri:'🟢 5/7'},
+  {id:'swb_portal',     label:['SWB客户门户','上线'],               x:300, y:280, col:COL.swb,  tag:'SWB',   pri:'🟢 5/7'},
+  {id:'skill_finance',  label:['财务Claude','Skill封装'],           x:300, y:430, col:COL.mat,  tag:'MATRIX',pri:'🟢 5/7'},
+  {id:'wave3_review',   label:['SPR26 Wave3','回顾分析'],           x:555, y:50,  col:COL.gap,  tag:'GAP',   pri:'🟡 5/10'},
+  {id:'retail_meeting', label:['零售团队','执行策略会议'],           x:555, y:175, col:COL.gap,  tag:'GAP',   pri:'本周'},
+  {id:'swb_report',     label:['SWB成果汇报','材料 + 执行'],        x:555, y:300, col:COL.swb,  tag:'SWB',   pri:'🟡 5/11'},
+  {id:'prism_gap',      label:['PRISM','GAP资料入库'],              x:555, y:430, col:COL.prism,tag:'PRISM', pri:'🟡 5/15'},
+  {id:'prism_f2',       label:['PRISM','迅销AR入库'],               x:555, y:540, col:COL.prism,tag:'PRISM', pri:'5/13起'},
+  {id:'module1_final',  label:['模块一交付物','销售计划文档'],       x:810, y:113, col:COL.gap,  tag:'GAP',   pri:'🟡 5/15'},
+  {id:'swb_confirm',    label:['SWB仪表盘','客户确认'],             x:810, y:230, col:COL.swb,  tag:'SWB',   pri:'🟡 5/15'},
+  {id:'case_lib',       label:['店铺执行','案例库框架'],             x:810, y:355, col:COL.gap,  tag:'GAP',   pri:'本月'},
+  {id:'otter_fp',       label:['OTTER正式','指纹库建立'],           x:810, y:480, col:COL.ott,  tag:'OTTER', pri:'5/31'},
+  {id:'ms_swb_close',   label:['🏁 SWB','项目结案'],               x:1060,y:230, col:COL.ms,   tag:'里程碑',pri:''},
+  {id:'ms_may_close',   label:['🏁 5月','阶段收口'],               x:1060,y:430, col:COL.ms,   tag:'里程碑',pri:''},
 ];
-
 const edges=[
-  ['datetime','dashboard_data'],['datetime','fso_analysis'],
-  ['flowchart','collab_framework'],['flowchart','vmd_doc'],['flowchart','swb_methodology'],
-  ['swb_confirm','swb_methodology'],['swb_confirm','swb_dashboard'],
-  ['dashboard_data','wave_review'],['dashboard_data','portal'],['dashboard_data','dashboard_final'],
-  ['fso_analysis','wave_review'],
-  ['wave_review','hindsight_prep'],['collab_framework','hindsight_prep'],
-  ['hindsight_prep','ms_apr16'],['dashboard_final','ms_apr16'],
-  ['swb_dashboard','swb_final'],['swb_methodology','swb_final'],
-  ['swb_final','ms_apr30'],
+  ['cap_doc','portal_launch'],['gap_html','portal_launch'],
+  ['swb_method','swb_portal'],['swb_method','swb_report'],
+  ['dashboard_merch','portal_launch'],
+  ['portal_launch','wave3_review'],['portal_launch','retail_meeting'],['portal_launch','prism_gap'],
+  ['swb_portal','swb_report'],['wave3_review','module1_final'],
+  ['swb_report','swb_confirm'],['swb_confirm','ms_swb_close'],
+  ['module1_final','ms_may_close'],['prism_gap','ms_may_close'],
+  ['case_lib','ms_may_close'],['otter_fp','ms_may_close'],
 ];
-
 const GAPS=[{x:262,min:210,max:300},{x:502,min:460,max:555},{x:750,min:705,max:810},{x:998,min:960,max:1060}];
 function gapsBetween(sx,ex){return GAPS.filter(g=>g.min>=sx&&g.max<=ex);}
-
 function computePorts(){
   const lp={};nodes.forEach(n=>{lp[n.id]=[];});
   edges.forEach((e,i)=>{lp[e[1]].push(i);});
@@ -335,16 +313,14 @@ function computePorts(){
     return{sy,ey};
   });
 }
-
 function buildPath(sx,sy,ex,ey){
   const r=3;
-  if(Math.abs(sy-ey)<=2) return `M${sx} ${sy} H${ex}`;
+  if(Math.abs(sy-ey)<=2)return`M${sx} ${sy} H${ex}`;
   const gs=gapsBetween(sx,ex);
   const vx=gs.length>0?gs[0].x:sx+50;
   const dn=ey>sy,c1=dn?sy+r:sy-r,c2=dn?ey-r:ey+r;
-  return `M${sx} ${sy} H${vx-r} Q${vx} ${sy} ${vx} ${c1} V${c2} Q${vx} ${ey} ${vx+r} ${ey} H${ex}`;
+  return`M${sx} ${sy} H${vx-r} Q${vx} ${sy} ${vx} ${c1} V${c2} Q${vx} ${ey} ${vx+r} ${ey} H${ex}`;
 }
-
 let sel=null;
 function getConn(id){
   const ns=new Set([id]),es=new Set();
@@ -357,10 +333,10 @@ function clearSelection(){
   b.textContent='点击任意节点查看关联';b.classList.remove('active');
 }
 function priColor(p){
-  if(p.includes('🔴')) return '#C0392B';
-  if(p.includes('🟡')) return '#B07000';
-  if(p.includes('🟢')) return '#2E7D32';
-  return '#999';
+  if(p.includes('🔴'))return'#C0392B';
+  if(p.includes('🟡'))return'#B07000';
+  if(p.includes('🟢'))return'#2E7D32';
+  return'#999';
 }
 function el(tag,attrs){
   const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -368,13 +344,8 @@ function el(tag,attrs){
   return e;
 }
 function mkArrow(d,hl,dim){
-  return el('path',{d,fill:'none',
-    stroke:hl?COL.gap:dim?'#E8E8E8':'#C0C0C0',
-    'stroke-width':hl?'2':'1',
-    'marker-end':hl?'url(#ahl)':dim?'url(#adm)':'url(#anm)',
-  });
+  return el('path',{d,fill:'none',stroke:hl?COL.gap:dim?'#E8E8E8':'#C0C0C0','stroke-width':hl?'2':'1','marker-end':hl?'url(#ahl)':dim?'url(#adm)':'url(#anm)'});
 }
-
 function render(){
   const svg=document.getElementById('dep-svg');
   svg.innerHTML='';
@@ -385,20 +356,15 @@ function render(){
     defs.appendChild(m);
   });
   svg.appendChild(defs);
-
   const ports=computePorts();
   const{ns:cN,es:cE}=sel?getConn(sel):{ns:null,es:null};
-
-  // 背景连线
   const bgG=el('g',{});
   edges.forEach((e,i)=>{
-    if(sel&&cE.has(i)) return;
+    if(sel&&cE.has(i))return;
     const fn=nodes.find(n=>n.id===e[0]),tn=nodes.find(n=>n.id===e[1]);
     bgG.appendChild(mkArrow(buildPath(fn.x+NW,ports[i].sy,tn.x,ports[i].ey),false,!!(sel&&!cE.has(i))));
   });
   svg.appendChild(bgG);
-
-  // 节点
   const nG=el('g',{});
   nodes.forEach(node=>{
     const isSel=sel===node.id,isConn=!!(sel&&cN.has(node.id)&&!isSel),isDim=!!(sel&&!cN.has(node.id));
@@ -407,60 +373,19 @@ function render(){
     g.classList.add('node-g');
     g.style.opacity=isDim?'0.15':'1';
     g.style.transition='opacity .2s';
-
-    // 节点样式：白底黑字 + 底部实心色条白字（第二张截图样式）
-    const TAG_H = 16;
-
-    // 主矩形（白底，细边框）
-    const rect=el('rect',{
-      width:NW, height:NH, rx:isMs?6:4,
-      fill: isSel ? node.col : '#FFFFFF',
-      stroke: node.col,
-      'stroke-width': isConn ? '2' : '1',
-    });
+    const TAG_H=16;
+    const rect=el('rect',{width:NW,height:NH,rx:isMs?6:4,fill:isSel?node.col:'#FFFFFF',stroke:node.col,'stroke-width':isConn?'2':'1'});
     g.appendChild(rect);
-
-    // 选中外发光
-    if(isSel){
-      const glow=el('rect',{x:-3,y:-3,width:NW+6,height:NH+6,rx:isMs?8:6,
-        fill:'none',stroke:node.col,'stroke-width':'2',opacity:'0.35'});
-      g.insertBefore(glow, rect);
-    }
-
-    // 内容文字（黑色，选中时白色）
-    // 文字区域高度 = NH - TAG_H，两行文字垂直居中
-    const textAreaH = NH - TAG_H;
-    const lineCount = node.label.length;
-    const lineH = 15;
-    const textBlockH = lineCount * lineH;
-    const textStartY = (textAreaH - textBlockH) / 2 + lineH - 2;
-
+    if(isSel){const glow=el('rect',{x:-3,y:-3,width:NW+6,height:NH+6,rx:isMs?8:6,fill:'none',stroke:node.col,'stroke-width':'2',opacity:'0.35'});g.insertBefore(glow,rect);}
+    const textAreaH=NH-TAG_H,lineCount=node.label.length,lineH=15,textBlockH=lineCount*lineH,textStartY=(textAreaH-textBlockH)/2+lineH-2;
     node.label.forEach((line,li)=>{
-      const t=el('text',{
-        x:NW/2, y:textStartY+li*lineH, 'text-anchor':'middle',
-        'font-size':'11.5', 'font-weight':li===0?'600':'400',
-        fill: isSel ? '#ffffff' : '#1a1a1a',
-        'font-family':'Inter,PingFang SC,Microsoft YaHei,sans-serif',
-      });
-      t.textContent=line;
-      g.appendChild(t);
+      const t=el('text',{x:NW/2,y:textStartY+li*lineH,'text-anchor':'middle','font-size':'11.5','font-weight':li===0?'600':'400',fill:isSel?'#ffffff':'#1a1a1a','font-family':'Inter,PingFang SC,Microsoft YaHei,sans-serif'});
+      t.textContent=line;g.appendChild(t);
     });
-
-    // 底部实心色条（项目色背景 + 白字）
-    const tagBg=el('rect',{
-      x:0, y:NH-TAG_H, width:NW, height:TAG_H,
-      rx:0, fill:node.col,
-    });
+    const tagBg=el('rect',{x:0,y:NH-TAG_H,width:NW,height:TAG_H,rx:0,fill:node.col});
     g.appendChild(tagBg);
-    const tagT=el('text',{
-      x:NW/2, y:NH-4, 'text-anchor':'middle',
-      'font-size':'8.5', 'font-weight':'700', 'letter-spacing':'0.08em',
-      fill:'#ffffff',
-      'font-family':'Inter,PingFang SC,Microsoft YaHei,sans-serif',
-    });
-    tagT.textContent=node.tag;
-    g.appendChild(tagT);
-
+    const tagT=el('text',{x:NW/2,y:NH-4,'text-anchor':'middle','font-size':'8.5','font-weight':'700','letter-spacing':'0.08em',fill:'#ffffff','font-family':'Inter,PingFang SC,Microsoft YaHei,sans-serif'});
+    tagT.textContent=node.tag;g.appendChild(tagT);
     g.addEventListener('click',()=>{
       if(sel===node.id){clearSelection();return;}
       sel=node.id;render();
@@ -472,43 +397,30 @@ function render(){
     nG.appendChild(g);
   });
   svg.appendChild(nG);
-
-  // 前景高亮连线（节点之上）
   if(sel){
     const fgG=el('g',{});
     edges.forEach((e,i)=>{
-      if(!cE.has(i)) return;
+      if(!cE.has(i))return;
       const fn=nodes.find(n=>n.id===e[0]),tn=nodes.find(n=>n.id===e[1]);
       fgG.appendChild(mkArrow(buildPath(fn.x+NW,ports[i].sy,tn.x,ports[i].ey),true,false));
     });
     svg.appendChild(fgG);
   }
-
-  // 优先级标签（最顶层，不被任何元素遮挡）
   const lG=el('g',{});
   nodes.forEach(node=>{
-    if(!node.pri) return;
-    if(sel&&!cN.has(node.id)) return;
-    const t=el('text',{
-      x:node.x+NW,y:node.y-7,
-      'text-anchor':'end','font-size':'9','font-weight':'500',
-      fill:priColor(node.pri),
-      'font-family':'Inter,PingFang SC,Microsoft YaHei,sans-serif',
-      'letter-spacing':'0.04em',
-    });
-    t.textContent=node.pri;
-    lG.appendChild(t);
+    if(!node.pri)return;
+    if(sel&&!cN.has(node.id))return;
+    const t=el('text',{x:node.x+NW,y:node.y-7,'text-anchor':'end','font-size':'9','font-weight':'500',fill:priColor(node.pri),'font-family':'Inter,PingFang SC,Microsoft YaHei,sans-serif','letter-spacing':'0.04em'});
+    t.textContent=node.pri;lG.appendChild(t);
   });
   svg.appendChild(lG);
 }
-
 function switchTab(id,btn){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('panel-'+id).classList.add('active');
   btn.classList.add('active');
 }
-
 render();
 </script>
 </body>
